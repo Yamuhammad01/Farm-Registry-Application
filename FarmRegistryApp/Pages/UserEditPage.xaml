@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="FarmRegistryApp.Pages.UserEditPage"
+    xmlns:viewmodels="clr-namespace:FarmRegistryApp.ViewModels"
+    x:DataType="viewmodels:UserViewModel"
+    Title="User Update">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="30">
+
+            <!-- SECTION: Basic Information -->
+            <Border Stroke="Gray" StrokeShape="RoundRectangle 8" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Basic Information" FontAttributes="Bold" FontSize="18" TextColor="DarkBlue"/>
+                    <Entry Placeholder="First Name" Text="{Binding FirstName}" />
+                    <Entry Placeholder="Middle Name" Text="{Binding MiddleName}" />
+                    <Entry Placeholder="Last Name" Text="{Binding LastName}" />
+                    <Entry Placeholder="Gender" Text="{Binding Gender}" />
+                    <Entry Placeholder="Religion" Text="{Binding Religion}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- SECTION: Contact Information -->
+            <Border Stroke="Gray" StrokeShape="RoundRectangle 8" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Contact Information" FontAttributes="Bold" FontSize="18" TextColor="DarkBlue"/>
+                    <Entry Placeholder="Email" Text="{Binding Email}" Keyboard="Email" />
+                    <Entry Placeholder="Phone Number" Text="{Binding PhoneNumber}" Keyboard="Telephone" />
+                    <Entry Placeholder="Address" Text="{Binding Address}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- SECTION: Identification -->
+            <Border Stroke="Gray" StrokeShape="RoundRectangle 8" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Identification" FontAttributes="Bold" FontSize="18" TextColor="DarkBlue"/>
+                    <Entry Placeholder="BVN" Text="{Binding BVN}" Keyboard="Numeric"/>
+                    <Entry Placeholder="NIN" Text="{Binding NIN}" Keyboard="Text"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- SECTION: Security -->
+            <Border Stroke="Gray" StrokeShape="RoundRectangle 8" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Security" FontAttributes="Bold" FontSize="18" TextColor="DarkBlue"/>
+                    <Entry Placeholder="Password" Text="{Binding Password}" IsPassword="True"/>
+                    <Entry Placeholder="Confirm Password" Text="{Binding ConfirmPassword}" IsPassword="True"/>
+                    <Entry Placeholder="Role" Text="{Binding Role}" />
+                    <!--<Label Text="Last Login (readonly)" />
+                    <Label Text="{Binding LastLogin, StringFormat='{0:yyyy-MM-dd HH:mm}'}" />-->
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- SECTION: Biometric & Media -->
+            <Border Stroke="Gray" StrokeShape="RoundRectangle 8" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Biometric &amp; Media" FontAttributes="Bold" FontSize="18" TextColor="DarkBlue"/>
+                    <Entry Placeholder="User Image Path" Text="{Binding UserImage}" />
+                    <Entry Placeholder="Fingerprint" Text="{Binding FingerPrint}" />
+                    <Entry Placeholder="Fingerprint 1" Text="{Binding FingerPrint1}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Submit Button -->
+            <Button Text="Register"
+                    Command="{Binding UpdateCommand}"
+                    BackgroundColor="DarkBlue"
+                    TextColor="White" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

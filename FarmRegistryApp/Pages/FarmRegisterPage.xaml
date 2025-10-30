@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:FarmRegistryApp.ViewModels"
+    x:Class="FarmRegistryApp.Pages.FarmRegisterPage"
+    x:DataType="vm:FarmViewModel"
+    Title="Register Farm">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <Entry Placeholder="Farm Name" Text="{Binding Name}" />
+            <Editor Placeholder="Description" Text="{Binding Description}" AutoSize="TextChanges" />
+
+            <Entry Placeholder="Hecter (e.g. 12.5)" 
+                   Text="{Binding Hecter}" 
+                   Keyboard="Numeric" />
+
+            <Entry Placeholder="Seed Type" Text="{Binding Item}" />
+            <Entry Placeholder="State" Text="{Binding State}" />
+            <Entry Placeholder="LGA" Text="{Binding Lga}" />
+            <Entry Placeholder="Ward" Text="{Binding Ward}" />
+
+            <Editor Placeholder="Address" Text="{Binding Address}" AutoSize="TextChanges" />
+
+            <DatePicker 
+                Date="{Binding StartDate}" 
+                Format="D" 
+                MinimumDate="2000-01-01" 
+                MaximumDate="2025-12-31" />
+            <Label Text="Start Date" FontSize="14" />
+
+            <DatePicker 
+                Date="{Binding EndDate}" 
+                Format="D" 
+                MinimumDate="2000-01-01" 
+                MaximumDate="2100-12-31" />
+            <Label Text="End Date" FontSize="14" />
+
+            <Entry Placeholder="Farmer ID" Text="{Binding FarmerId}" />
+
+            <Button 
+                Text="Save"
+                Command="{Binding SaveCommand}"
+                BackgroundColor="#007AFF"
+                TextColor="White"
+                CornerRadius="6" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="FarmRegistryApp.Pages.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:FarmRegistryApp.Pages"
+    Shell.FlyoutBehavior="Flyout"
+    Title="FarmRegistryApp">
+
+    <!--<ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:LoginPage}"
+        Route="LoginPage" />-->
+
+    <FlyoutItem Title="Dashboard" Icon="dashboard.png">
+        <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="User Management" Icon="users.png">
+        <Tab Title="Users">
+            <ShellContent ContentTemplate="{DataTemplate local:UsersPage}" />
+        </Tab>
+        <Tab Title="Add User">
+            <ShellContent ContentTemplate="{DataTemplate local:RegisterPage}" />
+        </Tab>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Farmers Management" Icon="users.png">
+        <Tab Title="Farmers">
+            <ShellContent ContentTemplate="{DataTemplate local:FarmersPage}" />
+        </Tab>
+        <Tab Title="Add Farmer">
+            <ShellContent ContentTemplate="{DataTemplate local:FarmerRegisterPage}" />
+        </Tab>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Farm Management" Icon="grain.png">
+        <Tab Title="Farms">
+            <ShellContent ContentTemplate="{DataTemplate local:FarmsPage}" />
+        </Tab>
+    </FlyoutItem>
+
+</Shell>

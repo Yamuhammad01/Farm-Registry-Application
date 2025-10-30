@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:FarmRegistryApp.ViewModels"
+    x:Class="FarmRegistryApp.Pages.FarmerEditPage"
+    x:DataType="vm:FarmerViewModel"
+    Title="Farmer Registration">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="25">
+
+            <!-- SECTION: Personal Information -->
+            <Border Stroke="DarkGray"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="15"
+                    BackgroundColor="White">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Personal Information" FontAttributes="Bold" FontSize="18" TextColor="DarkBlue" />
+                    <Entry Placeholder="First Name" Text="{Binding FirstName}" />
+                    <Entry Placeholder="Middle Name" Text="{Binding MiddleName}" />
+                    <Entry Placeholder="Last Name" Text="{Binding LastName}" />
+                    <DatePicker 
+                         Date="{Binding DateOfBirth}" 
+                         Format="D" 
+                         MinimumDate="1900-01-01" 
+                         MaximumDate="2015-12-31" />
+                    <Picker Title="Gender"
+                        ItemsSource="{Binding GenderOptions}"
+                        SelectedItem="{Binding Gender}"/>
+                    <Picker Title="Religion"
+                        ItemsSource="{Binding ReligionOptions}"
+                        SelectedItem="{Binding Religion}"/>         
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- SECTION: Contact Information -->
+            <Border Stroke="DarkGray"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="15"
+                    BackgroundColor="White">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Contact Information" FontAttributes="Bold" FontSize="18" TextColor="DarkBlue" />
+                    <Entry Placeholder="Email" Text="{Binding Email}" Keyboard="Email" />
+                    <Entry Placeholder="Phone Number" Text="{Binding PhoneNumber}" Keyboard="Telephone" />
+                    <Entry Placeholder="Other Phone Number" Text="{Binding OtherPhoneNumber}" />
+                    <Entry Placeholder="Address" Text="{Binding Address}" />
+                    <Entry Placeholder="State" Text="{Binding State}" />
+                    <Entry Placeholder="LGA" Text="{Binding Lga}" />
+                    <Entry Placeholder="Ward" Text="{Binding Ward}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- SECTION: Identification -->
+            <Border Stroke="DarkGray"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="15"
+                    BackgroundColor="White">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Identification" FontAttributes="Bold" FontSize="18" TextColor="DarkBlue" />
+                    <Entry Placeholder="BVN" Text="{Binding BVN}" Keyboard="Numeric" />
+                    <Entry Placeholder="NIN" Text="{Binding NIN}" />
+                    <Entry Placeholder="ID Card Number" Text="{Binding IdCardNumber}" />
+                    <Entry Placeholder="User Image Path" Text="{Binding UserImage}" />
+                    <Entry Placeholder="Fingerprint Path" Text="{Binding FingerPrint}" />
+                    <Entry Placeholder="Fingerprint 1 Path" Text="{Binding FingerPrint1}" />
+                    <Entry Placeholder="ID Card Image Path" Text="{Binding IdCardImage}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- SECTION: Next of Kin -->
+            <Border Stroke="DarkGray"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="15"
+                    BackgroundColor="White">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Next of Kin" FontAttributes="Bold" FontSize="18" TextColor="DarkBlue" />
+                    <Entry Placeholder="Name" Text="{Binding NoKName}" />
+                    <Entry Placeholder="Phone Number" Text="{Binding NoKPhoneNumber}" />
+                    <Entry Placeholder="Address" Text="{Binding NoKAddress}" />
+                    <Entry Placeholder="Relationship" Text="{Binding NoKRelationship}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Submit" Command="{Binding SaveCommand}" BackgroundColor="DarkBlue" TextColor="White" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

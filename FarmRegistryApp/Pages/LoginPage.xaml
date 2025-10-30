@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FarmRegistryApp.Pages.LoginPage"
+             xmlns:viewmodels="clr-namespace:FarmRegistryApp.ViewModels"
+             xmlns:views="clr-namespace:FarmRegistryApp.Views"
+             x:DataType="viewmodels:LoginViewModel"
+             Title="Login"
+             Shell.NavBarIsVisible="False"
+             Shell.FlyoutBehavior="Disabled">
+
+    <ScrollView>
+        <Grid 
+            RowDefinitions="Auto,*,Auto" 
+            ColumnDefinitions="Auto,*,Auto" 
+            RowSpacing="20" 
+            VerticalOptions="Center">
+
+            <!-- Centered content in the middle row and column -->
+            <VerticalStackLayout 
+            Grid.Row="1"
+            Grid.Column="1"
+            Spacing="20"
+            Padding="0"
+            WidthRequest="300"
+            HorizontalOptions="Center">
+
+                <!-- App Logo/Title -->
+                <Image
+                Source="app_logo.png"
+                HeightRequest="100"
+                Aspect="AspectFit"
+                HorizontalOptions="Center" />
+
+                <Label
+                Text="Welcome Back!"
+                FontSize="28"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+                <Label
+                Text="Sign in to your account."
+                FontSize="16"
+                HorizontalOptions="Center" />
+
+                <!-- Username/Email Entry -->
+                <Entry
+                Placeholder="Username or Email"
+                Keyboard="Email"
+                Text="{Binding Username}" />
+
+                <!-- Password Entry -->
+                <Entry
+                Placeholder="Password"
+                IsPassword="True"
+                Text="{Binding Password}" />
+
+                <!-- Forgot Password -->
+                <Label
+                Text="Forgot Password?"
+                TextColor="Blue"
+                HorizontalOptions="End" />
+                
+
+                <!-- Login Button -->
+                <Button
+                Text="Login"
+                Command="{Binding LoginCommand}"
+                HorizontalOptions="Fill" />
+
+                <!-- Register Link -->
+                <HorizontalStackLayout HorizontalOptions="Center">
+                    <Label Text="Don't have an account? " />
+                    <Label Text="Sign Up" TextColor="Blue" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+            
+            <views:CustomAlert x:Name="MyAlert" IsVisible="False" />
+        </Grid>
+    </ScrollView>
+</ContentPage>

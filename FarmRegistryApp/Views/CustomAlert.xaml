@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="FarmRegistryApp.Views.CustomAlert"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:FarmRegistryApp.Views"
+    BackgroundColor="#80000000"
+    IsVisible="False">
+
+    <Grid Padding="20" HorizontalOptions="Center" VerticalOptions="Center">
+        <Border BackgroundColor="White"
+               Padding="20"
+               WidthRequest="300"
+               Stroke="Transparent"  
+               StrokeShape="RoundRectangle 12"
+               Shadow="{Shadow Brush=Black, Opacity=0.4, Radius=6}"
+            >
+
+            <VerticalStackLayout Spacing="15">
+
+                <!-- Title -->
+                <Label Text="{Binding Title, Source={RelativeSource AncestorType={x:Type local:CustomAlert}}}"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       TextColor="#222"
+                       HorizontalOptions="Center" />
+
+                <!-- Message -->
+                <Label Text="{Binding Message, Source={RelativeSource AncestorType={x:Type local:CustomAlert}}}"
+                       FontSize="16"
+                       TextColor="#555"
+                       HorizontalTextAlignment="Center"
+                       HorizontalOptions="Center" />
+
+                <!-- Buttons -->
+                <HorizontalStackLayout Spacing="10">
+                    <Button Text="{Binding CancelText, Source={RelativeSource AncestorType={x:Type local:CustomAlert}}}"
+                            BackgroundColor="#CCCCCC"
+                            TextColor="Black"
+                            Clicked="CancelButton_Clicked"
+                            HorizontalOptions="FillAndExpand" />
+
+                    <Button Text="{Binding ConfirmText, Source={RelativeSource AncestorType={x:Type local:CustomAlert}}}"
+                            BackgroundColor="#007AFF"
+                            TextColor="White"
+                            Clicked="OkButton_Clicked"
+                            HorizontalOptions="FillAndExpand" />
+                    
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</ContentView>
